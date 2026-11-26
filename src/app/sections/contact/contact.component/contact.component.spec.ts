@@ -44,7 +44,7 @@ describe('ContactComponent', () => {
 
     expect(primary?.textContent?.trim()).toBe('LinkedIn');
     expect(primary?.getAttribute('href')).toBe(
-      'https://linkedin.com/in/vikas-keshavamurthy-b027b1165'
+      'https://linkedin.com/in/vikas-keshavamurthy/'
     );
     expect(ghosts).toContain('GitHub');
     expect(ghosts).toContain('Resume PDF');

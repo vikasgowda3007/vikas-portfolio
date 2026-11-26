@@ -7,7 +7,7 @@ export const RESUME: Resume = {
   summary:
     'Six years shipping enterprise software across data security and telecom, now completing an M.S. in Computer Science at Arizona State University. I work best across the full stack — Angular frontends, Java and Node.js services — and care about software that holds up under real use.',
   profileStatement:
-    'I spent six years shipping enterprise software — the Masking Engine at Delphix, telecom messaging at Comviva — before moving to Tempe for grad school. These days I split my time between coursework, grading for ASU’s Software Security class, and building with AI tooling. I’m looking for an internship where I can ship real product.',
+    'I spent six years shipping enterprise software: the Masking Engine at Delphix and telecom messaging at Comviva. Then I moved to Tempe for grad school. These days I split my time between coursework, grading for ASU’s Software Security class, running sponsor relations for sunhacks, and building and measuring LLM systems. I’m looking for a new-grad software engineering role starting after I graduate in May 2027.',
   portrait: {
     src: 'assets/portraits/vikas-hero-1120.jpg',
     srcSet: 'assets/portraits/vikas-hero-760.jpg 760w, assets/portraits/vikas-hero-1120.jpg 1120w',
@@ -43,15 +43,15 @@ export const RESUME: Resume = {
     'Software Design'
   ],
   currentFocus: [
-    'M.S. in Computer Science at Arizona State University',
+    'M.S. in Computer Science at Arizona State University (May 2027)',
     'Teaching Assistant / Grader for Software Security',
-    'Angular + Java / Node.js product engineering',
-    'Building an AI resume-tailoring product with Python and LLMs'
+    'Director of Industry for sunhacks, ASU’s largest annual hackathon',
+    'Building and measuring LLM systems: pseudonymbench and smsdesk'
   ],
   links: [
     {
       label: 'LinkedIn',
-      href: 'https://linkedin.com/in/vikas-keshavamurthy-b027b1165',
+      href: 'https://linkedin.com/in/vikas-keshavamurthy/',
       external: true
     },
     {
@@ -186,11 +186,11 @@ export const RESUME: Resume = {
     }
   ],
   contact: {
-    email: 'vkeshav5@asu.edu',
+    email: 'vikasgowda3007@gmail.com',
     phone: '623-274-7294',
     location: 'Tempe, AZ',
     availability:
-      'Open to software engineering internships and product roles while I finish my M.S. in Computer Science (May 2027).',
-    authorization: 'F-1 student on CPT'
+      'Open to new-grad software engineering roles starting after I finish my M.S. in Computer Science in May 2027. Remote, hybrid, or relocating anywhere in the US.',
+    authorization: 'F-1 student, OPT eligible from May 2027'
   }
 };
