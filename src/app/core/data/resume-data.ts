@@ -17,7 +17,7 @@ export const RESUME: Resume = {
   summary:
     'Six years shipping enterprise software in data security and telecom, now finishing an M.S. in Computer Science at Arizona State University. I work across the full stack: Angular frontends, Java and Node.js services, and lately LLM systems I measure before I trust them.',
   profileStatement:
-    'I spent six years shipping enterprise software: the Masking Engine at Delphix and telecom messaging at Comviva. Then I moved to Tempe for grad school. These days I split my time between coursework, grading for ASU’s Software Security class, running sponsor relations for sunhacks, and building and measuring LLM systems. I’m looking for a new-grad software engineering role starting after I graduate in May 2027.',
+    'I spent six years shipping enterprise software: the Masking Engine at Delphix and telecom messaging at Comviva. Then I moved to Tempe for grad school. These days I split my time between coursework, running sponsor relations for sunhacks, and building and measuring LLM systems. Last spring I was a TA for ASU’s Software Security course. I’m looking for a new-grad software engineering role starting after I graduate in May 2027.',
   portrait: {
     src: 'assets/portraits/vikas-hero-1120.jpg',
     srcSet: 'assets/portraits/vikas-hero-760.jpg 760w, assets/portraits/vikas-hero-1120.jpg 1120w',
@@ -57,7 +57,7 @@ export const RESUME: Resume = {
   ],
   currentFocus: [
     'M.S. in Computer Science at Arizona State University (May 2027)',
-    'Teaching Assistant / Grader for Software Security',
+    'Applying for new-grad software engineering roles, 2027 start',
     'Director of Industry for sunhacks, ASU’s largest annual hackathon',
     'Building and measuring LLM systems: pseudonymbench and smsdesk'
   ],
@@ -82,7 +82,7 @@ export const RESUME: Resume = {
     {
       company: 'Delphix by Perforce',
       role: 'Senior Software Development Engineer',
-      period: 'Jul 2021 – May 2025',
+      period: 'Jul 2021 – Jun 2025',
       location: 'Remote',
       description:
         'Owned full-stack delivery for the Masking Engine: the Angular frontend, the Spring services behind it, and the release process that shipped them.',
