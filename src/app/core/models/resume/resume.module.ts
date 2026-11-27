@@ -15,15 +15,41 @@ export interface Experience {
   impact?: string;
 }
 
+export interface ProjectMetric {
+  value: string;
+  label: string;
+}
+
+export interface ProjectTeam {
+  size: number;
+  /** What Vikas personally built. Teammates' modules are never claimed. */
+  myRole: string;
+}
+
 export interface Project {
   name: string;
   tagline: string;
   description: string;
   period?: string;
   linkLabel?: string;
-  linkHref?: string;
+  /** Public repo or PR link. */
+  repoUrl?: string;
   technologies?: string[];
   type?: string;
+  /** Featured projects render as large cards above the project index. */
+  featured?: boolean;
+  /** e.g. 'Research-grade'. Shown as a tag so readers never mistake it for production. */
+  status?: string;
+  metrics?: ProjectMetric[];
+  team?: ProjectTeam;
+}
+
+export interface Leadership {
+  organization: string;
+  role: string;
+  period: string;
+  description: string;
+  metrics?: ProjectMetric[];
 }
 
 export interface SkillCategory {
@@ -79,6 +105,7 @@ export interface Resume {
   coursework?: string[];
   currentFocus?: string[];
   recognition?: string[];
+  leadership?: Leadership[];
   profileStatement?: string;
   portrait?: ResumePortrait;
 }

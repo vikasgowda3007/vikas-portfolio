@@ -1,0 +1,79 @@
+/* Leadership: one wide card per role, with a big-number metric row. */
+
+.section-heading {
+  margin-bottom: clamp(2.6rem, 5vw, 4rem);
+}
+
+.leadership-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.leadership-card + .leadership-card {
+  margin-top: 1.2rem;
+}
+
+.leadership-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.leadership-id h3 {
+  margin-top: 0.45rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.leadership-description {
+  margin-top: 0.7rem;
+  max-width: 48ch;
+  font-size: var(--text-small);
+  line-height: 1.7;
+  color: var(--muted-strong);
+}
+
+.leadership-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.leadership-metric {
+  border-left: 0.3rem solid var(--accent);
+  padding-left: 0.9rem;
+}
+
+.leadership-metric dt {
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.leadership-metric dd {
+  margin: 0.45rem 0 0;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .leadership-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .leadership-metrics {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,31 @@
+<section id="leadership" class="section">
+  <div class="section-inner">
+    <header class="section-heading" appReveal>
+      <svg class="section-stroke" viewBox="0 0 320 24" aria-hidden="true" appDrawPath>
+        <path d="M4 18 L 80 18 L 104 6 L 128 18 L 316 18" />
+      </svg>
+      <p class="section-label">04 · Leadership</p>
+      <h2>Outside the classroom.</h2>
+      <p>Grad school didn't pause the ownership habit.</p>
+    </header>
+
+    <article
+      *ngFor="let item of leadership; let i = index"
+      class="card leadership-card"
+      [appReveal]="90 * i"
+    >
+      <div class="leadership-id">
+        <p class="leadership-meta">{{ item.organization }} · {{ item.period }}</p>
+        <h3>{{ item.role }}</h3>
+        <p class="leadership-description">{{ item.description }}</p>
+      </div>
+
+      <dl class="leadership-metrics" *ngIf="item.metrics?.length">
+        <div class="leadership-metric" *ngFor="let metric of item.metrics">
+          <dt>{{ metric.value }}</dt>
+          <dd>{{ metric.label }}</dd>
+        </div>
+      </dl>
+    </article>
+  </div>
+</section>

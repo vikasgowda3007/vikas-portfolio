@@ -6,6 +6,7 @@
     <app-about [resume]="resume"></app-about>
     <app-experience [experience]="resume.experience"></app-experience>
     <app-projects [projects]="resume.projects"></app-projects>
+    <app-leadership *ngIf="resume.leadership?.length" [leadership]="resume.leadership!"></app-leadership>
     <app-skills [skills]="resume.skills"></app-skills>
     <app-contact [contact]="resume.contact" [links]="resume.links"></app-contact>
   </main>
@@ -17,7 +18,7 @@
         <p class="footer-meta">Tempe, AZ · M.S. CS @ ASU, May 2027</p>
       </div>
 
-      <p class="footer-line">Angular · Java · Node.js — secure product software.</p>
+      <p class="footer-line">Angular · Java · Node.js · LLM systems, measured.</p>
 
       <div class="footer-end">
         <p class="footer-copy">© {{ year }}</p>

@@ -13,4 +13,16 @@ import { DrawPathDirective } from '../../../core/draw-path.directive';
 })
 export class ProjectsComponent {
   @Input({ required: true }) projects!: Project[];
+
+  get featured(): Project[] {
+    return this.projects.filter((project) => project.featured);
+  }
+
+  get others(): Project[] {
+    return this.projects.filter((project) => !project.featured);
+  }
+
+  indexLabel(position: number): string {
+    return String(position + 1).padStart(2, '0');
+  }
 }

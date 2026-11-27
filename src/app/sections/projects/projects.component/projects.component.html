@@ -4,18 +4,60 @@
       <svg class="section-stroke" viewBox="0 0 320 24" aria-hidden="true" appDrawPath>
         <path d="M4 20 Q 84 -8, 160 14 T 316 8" />
       </svg>
-      <p class="section-label">03 — Projects</p>
-      <h2>Things I've built recently.</h2>
-      <p>AI tooling, embedded coursework, and public-facing Angular work.</p>
+      <p class="section-label">03 · Projects</p>
+      <h2>Things I've built and measured.</h2>
+      <p>LLM systems with honest numbers, team research at ASU, and open-source work.</p>
     </header>
+
+    <div class="featured" *ngIf="featured.length">
+      <p class="featured-intro" appReveal>Built the proxy, then measured what it costs an agent.</p>
+
+      <div class="featured-grid">
+        <article
+          *ngFor="let project of featured; let i = index"
+          class="card card-pop featured-card"
+          [appReveal]="90 * i"
+        >
+          <p class="project-meta">
+            {{ project.type }}<span *ngIf="project.period"> · {{ project.period }}</span>
+            <span class="tag status-tag" *ngIf="project.status">{{ project.status }}</span>
+          </p>
+          <h3>{{ project.name }}</h3>
+          <p class="tagline">{{ project.tagline }}</p>
+          <p class="description">{{ project.description }}</p>
+
+          <dl class="project-metrics" *ngIf="project.metrics?.length">
+            <div class="project-metric" *ngFor="let metric of project.metrics">
+              <dt>{{ metric.value }}</dt>
+              <dd>{{ metric.label }}</dd>
+            </div>
+          </dl>
+
+          <p class="project-tech featured-tech" *ngIf="project.technologies?.length">
+            {{ project.technologies?.join(' / ') }}
+          </p>
+
+          <a
+            *ngIf="project.repoUrl"
+            class="project-link"
+            [href]="project.repoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ project.linkLabel || 'View on GitHub' }} ↗</a
+          >
+        </article>
+      </div>
+    </div>
 
     <div class="project-list">
       <article
-        *ngFor="let project of projects; let i = index"
+        *ngFor="let project of others; let i = index"
         class="project-row"
         [appReveal]="90 * i"
       >
-        <p class="project-index outline-text" aria-hidden="true">0{{ i + 1 }}</p>
+        <p class="project-index outline-text" aria-hidden="true">
+          {{ indexLabel(featured.length + i) }}
+        </p>
 
         <div class="project-copy">
           <p class="project-meta">
@@ -24,6 +66,17 @@
           <h3>{{ project.name }}</h3>
           <p class="tagline">{{ project.tagline }}</p>
           <p class="description">{{ project.description }}</p>
+          <p class="team-line" *ngIf="project.team as team">
+            <span class="team-label">Team of {{ team.size }}</span> {{ team.myRole }}
+          </p>
+          <a
+            *ngIf="project.repoUrl"
+            class="project-link"
+            [href]="project.repoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ project.linkLabel || 'View on GitHub' }} ↗</a
+          >
         </div>
 
         <p class="project-tech" *ngIf="project.technologies?.length">
