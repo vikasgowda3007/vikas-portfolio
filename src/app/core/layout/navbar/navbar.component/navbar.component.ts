@@ -1,5 +1,7 @@
 import { Component, DestroyRef, Input, afterNextRender, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs';
 import { DrawPathDirective } from '../../../draw-path.directive';
 
 @Component({
@@ -13,6 +15,7 @@ export class NavbarComponent {
   @Input({ required: true }) name!: string;
 
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
 
   readonly progress = signal(0);
   readonly activeId = signal('');
@@ -36,9 +39,14 @@ export class NavbarComponent {
   }
 
   scrollTo(id: string): void {
-    const el = document.getElementById(id);
+    // Sections only exist on the home page. From a case study, navigate home
+    // with the fragment and let the router's anchor scrolling take over.
+    const onHome = this.router.url.split(/[?#]/)[0] === '/';
+    const el = onHome ? document.getElementById(id) : null;
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      void this.router.navigate(['/'], id === 'top' ? {} : { fragment: id });
     }
   }
 
@@ -115,13 +123,28 @@ export class NavbarComponent {
       { rootMargin: '-35% 0px -55% 0px' }
     );
 
-    for (const { id } of [{ id: 'top' }, ...this.sections]) {
-      const el = document.getElementById(id);
-      if (el) {
-        observer.observe(el);
+    const observeSections = () => {
+      observer.disconnect();
+      this.activeId.set('');
+      for (const { id } of [{ id: 'top' }, ...this.sections]) {
+        const el = document.getElementById(id);
+        if (el) {
+          observer.observe(el);
+        }
       }
-    }
+    };
 
-    this.destroyRef.onDestroy(() => observer.disconnect());
+    observeSections();
+
+    // Sections are destroyed and recreated when moving between the home page
+    // and a case study, so rebind after every navigation.
+    const subscription = this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => setTimeout(observeSections));
+
+    this.destroyRef.onDestroy(() => {
+      subscription.unsubscribe();
+      observer.disconnect();
+    });
   }
 }

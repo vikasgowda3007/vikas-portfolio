@@ -150,6 +150,7 @@ export const RESUME: Resume = {
         'A Go reverse proxy for OpenAI-style chat-completions APIs. It swaps emails, phone numbers, SSNs, card numbers and IBANs for random tokens on the way out and restores them on the way back, including tokens split across streamed (SSE) chunks. It fails closed, and the Redis vault stores AES-256-GCM ciphertext only. I benchmarked it against LiteLLM’s Presidio guardrail in the same harness and published what it misses (no NER, Luhn-failing cards) in a threat model.',
       period: 'Oct 2026',
       repoUrl: 'https://github.com/vikasgowda3007/pseudonymbench',
+      caseStudySlug: 'pseudonymbench',
       metrics: [
         { value: '~0.5 ms', label: 'added median latency (laptop, mock upstream)' },
         { value: '0 of 21', label: 'request fields leaked, vs 12 of 21 for LiteLLM + Presidio' },
@@ -167,6 +168,7 @@ export const RESUME: Resume = {
         'A support agent for a synthetic SMS-operations database, built twice: a raw tool-calling loop and a LangGraph port whose SQLite checkpoints survive a hard process kill. The 40-task eval suite was held out from prompt tuning and grades the final database state, not what the agent claims it did. Masking showed no resolvable task-success loss on 32 non-control tasks, while a raw-digits positive control fell from 0.75 to 0.04. One 14B model, synthetic data, small scale.',
       period: 'Oct 2026',
       repoUrl: 'https://github.com/vikasgowda3007/smsdesk',
+      caseStudySlug: 'smsdesk',
       metrics: [
         { value: '−0.02', label: 'masking cost to task success, 95% CI [−0.15, 0.09]' },
         { value: '0.75 → 0.04', label: 'positive control, so the null result is not a broken test' },

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { ProjectsComponent } from './projects.component';
 import { RESUME } from '../../../core/data/resume-data';
@@ -9,7 +10,8 @@ describe('ProjectsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProjectsComponent]
+      imports: [ProjectsComponent],
+      providers: [provideRouter([])]
     })
     .compileComponents();
 
@@ -56,6 +58,8 @@ describe('ProjectsComponent', () => {
         /^https:\/\/github\.com\/vikasgowda3007\//
       );
       expect(card.textContent).not.toMatch(/\bproduction\b|\bdeployed\b/i);
+      const name = card.querySelector('h3')?.textContent?.trim();
+      expect(card.querySelector('.case-study-link')?.getAttribute('href')).toBe(`/work/${name}`);
     }
   });
 

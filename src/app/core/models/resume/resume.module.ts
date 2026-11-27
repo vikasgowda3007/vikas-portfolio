@@ -42,6 +42,8 @@ export interface Project {
   status?: string;
   metrics?: ProjectMetric[];
   team?: ProjectTeam;
+  /** Slug of a /work/:slug case-study page. */
+  caseStudySlug?: string;
 }
 
 export interface Leadership {

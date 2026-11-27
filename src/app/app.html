@@ -2,13 +2,7 @@
   <app-navbar [name]="resume.name"></app-navbar>
 
   <main>
-    <app-hero [resume]="resume"></app-hero>
-    <app-about [resume]="resume"></app-about>
-    <app-experience [experience]="resume.experience"></app-experience>
-    <app-projects [projects]="resume.projects"></app-projects>
-    <app-leadership *ngIf="resume.leadership?.length" [leadership]="resume.leadership!"></app-leadership>
-    <app-skills [skills]="resume.skills"></app-skills>
-    <app-contact [contact]="resume.contact" [links]="resume.links"></app-contact>
+    <router-outlet></router-outlet>
   </main>
 
   <footer class="app-footer">

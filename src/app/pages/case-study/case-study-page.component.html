@@ -1,0 +1,107 @@
+<ng-container *ngIf="study as cs; else notFound">
+  <article id="top" class="case-study">
+    <header class="section cs-hero">
+      <div class="section-inner">
+        <a class="cs-back" routerLink="/" fragment="projects">← All projects</a>
+
+        <p class="section-label">{{ cs.kicker }}</p>
+        <h1 class="cs-title">{{ cs.title }}</h1>
+        <p class="cs-tagline">{{ cs.tagline }}</p>
+        <p class="cs-summary">{{ cs.summary }}</p>
+
+        <ul class="cs-meta">
+          <li class="tag status-tag">{{ cs.status }}</li>
+          <li class="tag">{{ cs.period }}</li>
+          <li class="tag">{{ cs.license }}</li>
+        </ul>
+
+        <div class="cs-actions">
+          <a class="btn primary" [href]="cs.repoUrl" target="_blank" rel="noopener noreferrer"
+            >View on GitHub ↗</a
+          >
+          <a class="btn ghost" routerLink="/" fragment="contact">Get in touch</a>
+        </div>
+
+        <dl class="cs-facts">
+          <div class="cs-fact" *ngFor="let fact of cs.facts">
+            <dt>{{ fact.value }}</dt>
+            <dd>{{ fact.label }}</dd>
+          </div>
+        </dl>
+
+        <p class="cs-stack">{{ cs.stack.join(' / ') }}</p>
+      </div>
+    </header>
+
+    <div class="section cs-body">
+      <div class="section-inner cs-layout">
+        <nav class="cs-toc" aria-label="On this page">
+          <p class="cs-toc-label">On this page</p>
+          <ol>
+            <li *ngFor="let section of cs.sections">
+              <a [href]="'#' + section.id" (click)="$event.preventDefault(); jumpTo(section.id)">{{
+                section.heading
+              }}</a>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="cs-content">
+          <section
+            *ngFor="let section of cs.sections"
+            class="cs-section"
+            [id]="section.id"
+            appReveal
+          >
+            <h2>{{ section.heading }}</h2>
+
+            <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
+
+            <ul class="cs-bullets" *ngIf="section.bullets?.length">
+              <li *ngFor="let bullet of section.bullets">{{ bullet }}</li>
+            </ul>
+
+            <figure class="cs-table" *ngIf="section.table as table">
+              <figcaption>{{ table.caption }}</figcaption>
+              <div class="cs-table-scroll" tabindex="0" [attr.aria-label]="table.caption">
+                <table>
+                  <thead>
+                    <tr>
+                      <th *ngFor="let header of table.headers" scope="col">{{ header }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let row of table.rows">
+                      <td *ngFor="let cell of row; let first = first" [class.cs-row-head]="first">
+                        {{ cell }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cs-table-note" *ngIf="table.note">{{ table.note }}</p>
+            </figure>
+          </section>
+
+          <footer class="cs-next" *ngIf="cs.next as next">
+            <p class="cs-next-label">Read next</p>
+            <a class="cs-next-link" [routerLink]="['/work', next.slug]">{{ next.label }} →</a>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </article>
+</ng-container>
+
+<ng-template #notFound>
+  <section id="top" class="section cs-hero">
+    <div class="section-inner">
+      <p class="section-label">Case study</p>
+      <h1 class="cs-title">Not found.</h1>
+      <p class="cs-tagline">That case study does not exist.</p>
+      <div class="cs-actions">
+        <a class="btn primary" routerLink="/" fragment="projects">See all projects</a>
+      </div>
+    </div>
+  </section>
+</ng-template>

@@ -1,0 +1,327 @@
+/* Case study: editorial long-read. Hero with fact strip, sticky table of
+   contents on wide screens, scrollable data tables on narrow ones. */
+
+.cs-hero {
+  padding-top: clamp(6.5rem, 12vw, 9rem);
+}
+
+.cs-back {
+  display: block;
+  width: fit-content;
+  margin-bottom: 2rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--muted-strong);
+  text-decoration: none;
+}
+
+.cs-back:hover {
+  color: var(--accent-ink);
+}
+
+.cs-title {
+  font-size: clamp(2.6rem, 8vw, 5.6rem);
+  font-weight: 700;
+  letter-spacing: var(--track-display);
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+.cs-tagline {
+  margin-top: 1.2rem;
+  max-width: 40ch;
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  line-height: 1.35;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.cs-summary {
+  margin-top: 1rem;
+  max-width: 62ch;
+  font-size: var(--text-lead);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.cs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-tag {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.cs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+
+.cs-actions .btn {
+  text-decoration: none;
+}
+
+.cs-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: clamp(2.4rem, 5vw, 3.4rem) 0 0;
+  padding-top: 1.6rem;
+  border-top: var(--border-w) solid var(--line-strong);
+}
+
+.cs-fact {
+  border-left: 0.3rem solid var(--accent);
+  padding-left: 0.9rem;
+}
+
+.cs-fact dt {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.cs-fact dd {
+  margin: 0.45rem 0 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.cs-stack {
+  margin-top: 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: var(--muted-strong);
+}
+
+/* ----- Body ----- */
+
+.cs-layout {
+  display: grid;
+  grid-template-columns: minmax(11rem, 0.26fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.cs-toc {
+  position: sticky;
+  top: 6.5rem;
+}
+
+.cs-toc-label {
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cs-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+
+.cs-toc li {
+  counter-increment: toc;
+  border-top: var(--border-w) solid var(--line);
+}
+
+.cs-toc a {
+  display: block;
+  padding: 0.55rem 0;
+  font-size: var(--text-small);
+  color: var(--muted-strong);
+  text-decoration: none;
+}
+
+.cs-toc a::before {
+  content: counter(toc, decimal-leading-zero) '  ';
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-ink);
+}
+
+.cs-toc a:hover {
+  color: var(--ink);
+}
+
+.cs-content {
+  max-width: 46rem;
+  min-width: 0;
+}
+
+.cs-section {
+  scroll-margin-top: 6rem;
+}
+
+.cs-section + .cs-section {
+  margin-top: clamp(2.6rem, 5vw, 3.6rem);
+  padding-top: clamp(2.6rem, 5vw, 3.6rem);
+  border-top: var(--border-w) solid var(--line);
+}
+
+.cs-section h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.cs-section p {
+  margin-top: 1rem;
+  font-size: var(--text-body);
+  line-height: 1.75;
+  color: var(--muted-strong);
+}
+
+.cs-bullets {
+  margin: 1.1rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.cs-bullets li {
+  margin-top: 0.7rem;
+  line-height: 1.7;
+  color: var(--muted-strong);
+}
+
+.cs-bullets li::marker {
+  color: var(--accent);
+}
+
+/* ----- Tables ----- */
+
+.cs-table {
+  margin: 1.6rem 0 0;
+}
+
+.cs-table figcaption {
+  margin-bottom: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cs-table-scroll {
+  overflow-x: auto;
+  border: var(--border-w) solid var(--border-ink);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.cs-table-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cs-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.cs-table th,
+.cs-table td {
+  padding: 0.7rem 0.9rem;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-table th:first-child,
+.cs-table td:first-child {
+  text-align: left;
+}
+
+.cs-table th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: var(--border-w) solid var(--line-strong);
+}
+
+.cs-table td {
+  color: var(--ink);
+  border-top: var(--border-w) solid var(--line);
+}
+
+.cs-table td.cs-row-head {
+  color: var(--muted-strong);
+}
+
+.cs-table-note {
+  font-size: var(--text-small) !important;
+  line-height: 1.65 !important;
+  color: var(--muted) !important;
+}
+
+/* ----- Next ----- */
+
+.cs-next {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: 1.6rem 0 0;
+  border-top: 3px solid var(--border-ink);
+}
+
+.cs-next-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cs-next-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.25em;
+}
+
+.cs-next-link:hover {
+  color: var(--accent-ink);
+}
+
+/* ----- Responsive ----- */
+
+@media (max-width: 900px) {
+  .cs-layout {
+    /* minmax(0, …) so wide no-wrap tables scroll inside their box instead of
+       stretching the column past the viewport. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-toc {
+    position: static;
+  }
+
+  .cs-facts {
+    grid-template-columns: 1fr;
+  }
+}

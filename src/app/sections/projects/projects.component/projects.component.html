@@ -37,14 +37,22 @@
             {{ project.technologies?.join(' / ') }}
           </p>
 
-          <a
-            *ngIf="project.repoUrl"
-            class="project-link"
-            [href]="project.repoUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            >{{ project.linkLabel || 'View on GitHub' }} ↗</a
-          >
+          <div class="featured-links">
+            <a
+              *ngIf="project.caseStudySlug"
+              class="btn primary case-study-link"
+              [routerLink]="['/work', project.caseStudySlug]"
+              >Read the case study →</a
+            >
+            <a
+              *ngIf="project.repoUrl"
+              class="project-link"
+              [href]="project.repoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              >{{ project.linkLabel || 'View on GitHub' }} ↗</a
+            >
+          </div>
         </article>
       </div>
     </div>

@@ -4,6 +4,10 @@
   "outputDirectory": "dist/vikas-portfolio/browser",
   "rewrites": [
     {
+      "source": "/work/:slug",
+      "destination": "/work/:slug/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
