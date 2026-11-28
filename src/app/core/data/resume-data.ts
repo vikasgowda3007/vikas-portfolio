@@ -12,12 +12,12 @@ import { Resume } from '../models/resume/resume.module';
  */
 export const RESUME: Resume = {
   name: 'Vikas Keshavamurthy',
-  role: 'I build secure, dependable product software',
+  role: 'I build software that has to keep working',
   location: 'Tempe, AZ',
   summary:
-    'Six years shipping enterprise software in data security and telecom, now finishing an M.S. in Computer Science at Arizona State University. I work across the full stack: Angular frontends, Java and Node.js services, and lately LLM systems I measure before I trust them.',
+    'I spent six years building data security and telecom software, and now I’m finishing an M.S. in Computer Science at Arizona State University. Most of my work is full stack, with Angular on the front and Java or Node.js behind it. Lately I build LLM systems and test how well they hold up.',
   profileStatement:
-    'I spent six years shipping enterprise software: the Masking Engine at Delphix and telecom messaging at Comviva. Then I moved to Tempe for grad school. These days I split my time between coursework, running sponsor relations for sunhacks, and building and measuring LLM systems. Last spring I was a TA for ASU’s Software Security course. I’m looking for a new-grad software engineering role starting after I graduate in May 2027.',
+    'Before grad school I spent four years on the Masking Engine at Delphix, and two before that on telecom messaging at Comviva. I moved to Tempe in 2025 for the master’s. Outside class I run sponsor relations for sunhacks and build LLM projects on the side. Last spring I was a TA for ASU’s Software Security course. I graduate in May 2027 and I’m looking for a new-grad software engineering job.',
   portrait: {
     src: 'assets/portraits/vikas-hero-1120.jpg',
     srcSet: 'assets/portraits/vikas-hero-760.jpg 760w, assets/portraits/vikas-hero-1120.jpg 1120w',
@@ -41,7 +41,7 @@ export const RESUME: Resume = {
     {
       value: '30%',
       label: 'bug backlog reduction',
-      detail: 'Driven through Angular UI modernization'
+      detail: 'From modernizing the Angular UI'
     }
   ],
   coursework: [
@@ -85,13 +85,13 @@ export const RESUME: Resume = {
       period: 'Jul 2021 – Jun 2025',
       location: 'Remote',
       description:
-        'Owned full-stack delivery for the Masking Engine: the Angular frontend, the Spring services behind it, and the release process that shipped them.',
+        'I worked on the Masking Engine from the Angular frontend down to the Spring services, and I ran its releases.',
       impact:
-        'Lifted customer satisfaction 15%, cut the bug backlog 30%, and reduced testing time 20%. Engineering Excellence Award (2024).',
+        'Customer satisfaction went up 15%, the bug backlog dropped 30%, and testing took 20% less time. Won the Engineering Excellence Award in 2024.',
       highlights: [
         'Remodeled the Masking Engine UI end to end in Angular and Java, from requirements through production release.',
-        'Delivered REST and data-access workflows across 30+ API endpoints in Spring MVC, Spring JDBC and Hibernate/JPA, plus 140+ JUnit and Mockito unit and integration tests.',
-        'Served as designated release engineer for about 20 monthly releases across 8 teams, owning QA signoff, deployment scheduling and cross-team handoffs.',
+        'Wrote the REST and data-access code behind 30+ API endpoints in Spring MVC, Spring JDBC and Hibernate/JPA, plus 140+ JUnit and Mockito unit and integration tests.',
+        'Was the designated release engineer for about 20 releases a month across 8 teams. I owned QA signoff, deployment scheduling and the handoffs between teams.',
         'Wrote Terraform and Helm charts for shared CI infrastructure on AWS EKS and Azure AKS, ran deployments, and debugged pods.',
         'Worked in the Gradle build code that connects to Docker, exports images and tears down Compose resources for local runtime tooling.',
         'Built internal Python automation for masking configuration and QA workflows, and mentored junior developers on the Masking Engine codebase.'
@@ -116,12 +116,12 @@ export const RESUME: Resume = {
       period: 'Aug 2019 – Jul 2021',
       location: 'Bangalore, India',
       description:
-        'Built telecom messaging infrastructure for SMS, MMS and USSD, from high-throughput routing services down to pricing and operations tooling.',
+        'Built telecom messaging systems for SMS, MMS and USSD: the high-throughput routing services and the pricing and operations tools around them.',
       impact:
-        'Became the SMSC subject-matter expert, leading firewall and SMSHub integrations across multiple telecom client deployments. Best Talent Award (FY20-21).',
+        'I became the go-to person for the SMSC module and led firewall and SMSHub integrations for several telecom clients. Won the Best Talent Award (FY20-21).',
       highlights: [
         'Designed high-throughput message-routing pipelines for UNO, a 4G messaging platform, on GoLang, Redis and Oracle DB, with a Spring Boot Java API layer.',
-        'Delivered SMS compliance controls: time and volume throttling plus an Opt-In / Opt-Out Do Not Disturb feature, in Java and MySQL.',
+        'Built SMS compliance controls in Java and MySQL: time and volume throttling, and an Opt-In / Opt-Out Do Not Disturb feature.',
         'Automated supplier price uploads and SMS cost application with Node.js, React.js and Oracle DB.'
       ],
       technologies: ['GoLang', 'Java', 'Spring Boot', 'Node.js', 'React.js', 'Redis', 'Oracle DB', 'MySQL', 'Linux/Unix']
@@ -165,7 +165,7 @@ export const RESUME: Resume = {
       status: 'Research-grade',
       tagline: 'Then I measured what that masking costs an AI agent.',
       description:
-        'A support agent for a synthetic SMS-operations database, built twice: a raw tool-calling loop and a LangGraph port whose SQLite checkpoints survive a hard process kill. The 40-task eval suite was held out from prompt tuning and grades the final database state, not what the agent claims it did. Masking showed no resolvable task-success loss on 32 non-control tasks, while a raw-digits positive control fell from 0.75 to 0.04. One 14B model, synthetic data, small scale.',
+        'A support agent for a synthetic SMS-operations database, built twice: a raw tool-calling loop and a LangGraph port whose SQLite checkpoints survive a hard process kill. The 40-task eval suite was held out from prompt tuning and grades the final database state instead of trusting the agent’s own report. Masking showed no resolvable task-success loss on 32 non-control tasks, while a raw-digits positive control fell from 0.75 to 0.04. One 14B model, synthetic data, small scale.',
       period: 'Oct 2026',
       repoUrl: 'https://github.com/vikasgowda3007/smsdesk',
       caseStudySlug: 'smsdesk',

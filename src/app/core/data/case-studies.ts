@@ -67,7 +67,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: 'The problem',
         paragraphs: [
           'Send a prompt with customer data to an LLM provider and the provider sees that data. A masking proxy swaps PII for tokens like <EMAIL_7f3a9c21> before the request leaves, keeps the real values in a vault, and restores them in the reply.',
-          'Several open-source proxies already do this. When I read their READMEs and source in October 2026, none of the ones I read published all four of: open-loop overhead against a direct baseline, a time-to-first-token delta, per-entity precision and recall on a redistributable dataset, and a field-coverage matrix. That is a statement about what I found, not a proof. So I built a proxy and measured those four things.'
+          'Several open-source proxies already do this. When I read their READMEs and source in October 2026, none of the ones I read published all four of: open-loop overhead against a direct baseline, a time-to-first-token delta, per-entity precision and recall on a redistributable dataset, and a field-coverage matrix. That only covers what I read. So I built a proxy and measured those four things.'
         ]
       },
       {
